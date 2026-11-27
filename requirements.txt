@@ -1,0 +1,7 @@
+numpy>=1.26
+scipy>=1.12
+cvxpy>=1.5
+matplotlib>=3.8
+jupyter>=1.0
+ipykernel>=6.29
+pytest>=8.0
