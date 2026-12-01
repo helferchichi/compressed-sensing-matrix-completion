@@ -202,7 +202,11 @@ def cross_validate_threshold(
     n_iter: int = 150,
     seed: int = 0,
 ) -> dict[str, np.ndarray | float]:
-    """Select the SVT regularization threshold by held-out mask cross-validation."""
+    """Select the SVT threshold using repeated random holdouts.
+
+    Each of the ``n_folds`` repeats draws a fresh validation mask from the
+    observed entries. The same splits are used for all thresholds. Masks are
+    disjoint from their own training masks and may overlap across repeats."""
     rng = np.random.default_rng(seed)
     thresholds = np.asarray(thresholds, dtype=float)
     splits = [split_train_val_mask(mask, val_fraction=val_fraction, rng=rng) for _ in range(n_folds)]

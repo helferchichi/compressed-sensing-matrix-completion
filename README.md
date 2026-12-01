@@ -12,7 +12,7 @@ Clean, tested Python implementation and reproducible numerical benchmarks from M
 - **Low-Rank Matrix Completion (`cs_mc.matrix_completion`)**:
   - Exact **Nuclear-Norm Minimization** via CVXPY (`SCS`).
   - **Soft-Impute / Proximal Gradient** with spectral soft-thresholding (`SVT`).
-  - Held-out mask **$V$-fold Cross-Validation** for tuning the spectral regularization threshold $\mu$.
+  - **Repeated random holdout** for tuning the spectral regularization threshold $\mu$ using the same splits for all candidates.
 
 ## Repository Structure
 
@@ -55,4 +55,4 @@ print("Final relative error:", round(res.true_rel_errors[-1], 4))
 ## Notebooks
 
 1. [**Compressed Sensing Phase Transitions** (`01_compressed_sensing_phase_transitions.ipynb`)](notebooks/01_compressed_sensing_phase_transitions.ipynb) — Compares Basis Pursuit LP, ISTA, and OMP recovery; contrasts Gaussian vs power-Gaussian vs Student-$t$ phase transition curves; and inspects the 0–1 Cover-by-3-Sets hardness construction.
-2. [**Matrix Completion via Nuclear Norm Minimization** (`02_matrix_completion_nuclear_norm.ipynb`)](notebooks/02_matrix_completion_nuclear_norm.ipynb) — Demonstrates singular-value compressibility, compares CVXPY Nuclear-Norm SDP against Soft-Impute SVT, and selects the regularization threshold $\mu$ by 5-fold validation mask error.
+2. [**Matrix Completion via Nuclear Norm Minimization** (`02_matrix_completion_nuclear_norm.ipynb`)](notebooks/02_matrix_completion_nuclear_norm.ipynb) — Demonstrates singular-value compressibility, compares CVXPY Nuclear-Norm SDP against Soft-Impute SVT, and selects the regularization threshold $\mu$ by mean validation RMSE across five random holdouts.
